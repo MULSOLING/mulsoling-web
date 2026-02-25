@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MULSOLING | Servicios Técnicos Riviera Maya</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f4f7fb;
+    color:#333;
+}
+
+/* HEADER */
+header{
+    background:#0a4d8c;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+header img{
+    width:170px;
+    background:white;
+    padding:10px;
+    border-radius:12px;
+    margin-bottom:20px;
+    animation:logoEntrada 1.2s ease;
+}
+@keyframes logoEntrada{
+    from{opacity:0; transform:translateY(-40px) scale(.8);}
+    to{opacity:1; transform:translateY(0) scale(1);}
+}
+
+/* BOTON PRINCIPAL */
+.cta{
+    display:inline-block;
+    margin-top:25px;
+    background:#25d366;
+    color:white;
+    padding:16px 28px;
+    border-radius:10px;
+    text-decoration:none;
+    font-size:18px;
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
+}
+
+/* SECCIONES */
+section{
+    max-width:1100px;
+    margin:auto;
+    padding:60px 20px;
+}
+h2{
+    color:#0a4d8c;
+    border-bottom:3px solid #0a4d8c;
+    display:inline-block;
+    padding-bottom:6px;
+}
+
+/* SERVICIOS */
+.servicios{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* GALERIA */
+.galeria{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+.galeria img{
+    width:100%;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+/* FORMULARIO */
+.formulario{
+    background:white;
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+input, textarea, select{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:15px;
+}
+button{
+    background:#0a4d8c;
+    color:white;
+    border:none;
+    padding:16px;
+    width:100%;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* CONTACTO */
+.contacto{
+    background:#0a4d8c;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+/* WHATSAPP */
+.whatsapp{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:#25d366;
+    color:white;
+    font-size:26px;
+    padding:16px 20px;
+    border-radius:50px;
+    text-decoration:none;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#eee;
+}
+</style>
+</head>
+
+<body>
+
+<a class="whatsapp" href="https://wa.me/529843118278" target="_blank">💬</a>
+
+<header>
+<img src="logo.png">
+<h1>MULSOLING S.A. DE C.V.</h1>
+<p>Servicios Técnicos Integrales en Riviera Maya</p>
+<p>Aire acondicionado • Electricidad • Refrigeración • Fontanería • Automatización</p>
+
+<a href="#cotizar" class="cta">Solicitar cotización</a>
+</header>
+
+<section>
+<h2>Servicios</h2>
+<div class="servicios">
+<div class="card"><h3>Aire acondicionado</h3></div>
+<div class="card"><h3>Refrigeración</h3></div>
+<div class="card"><h3>Electricidad</h3></div>
+<div class="card"><h3>Fontanería</h3></div>
+<div class="card"><h3>Automatización</h3></div>
+</div>
+</section>
+
+<section>
+<h2>Trabajos realizados</h2>
+<div class="galeria">
+<img src="trabajo1.jpg">
+<img src="trabajo2.jpg">
+</div>
+</section>
+
+<!-- ===== FORMULARIO REAL ===== -->
+<section id="cotizar">
+<h2>Solicitar cotización</h2>
+
+<div class="formulario">
+<form onsubmit="enviarWhats(event)">
+<input type="text" id="nombre" placeholder="Nombre" required>
+<input type="tel" id="telefono" placeholder="Teléfono" required>
+
+<select id="servicio">
+<option>Aire acondicionado</option>
+<option>Electricidad</option>
+<option>Refrigeración</option>
+<option>Fontanería</option>
+<option>Automatización</option>
+</select>
+
+<textarea id="mensaje" placeholder="Describe tu servicio"></textarea>
+
+<button type="submit">Enviar cotización por WhatsApp</button>
+</form>
+</div>
+</section>
+
+<section class="contacto">
+<h2>Contacto</h2>
+<p><strong>WhatsApp:</strong> 984 311 8278</p>
+<p>Atención en toda la Riviera Maya</p>
+</section>
+
+<footer>
+© 2026 MULSOLING | Servicios Técnicos Riviera Maya
+</footer>
+
+<script>
+function enviarWhats(e){
+e.preventDefault();
+
+let nombre=document.getElementById("nombre").value;
+let tel=document.getElementById("telefono").value;
+let servicio=document.getElementById("servicio").value;
+let mensaje=document.getElementById("mensaje").value;
+
+let texto=`Hola, quiero cotizar un servicio:%0A
+Nombre: ${nombre}%0A
+Teléfono: ${tel}%0A
+Servicio: ${servicio}%0A
+Detalles: ${mensaje}`;
+
+window.open("https://wa.me/529843118278?text="+texto,"_blank");
+}
+</script>
+
+</body>
+</html>
